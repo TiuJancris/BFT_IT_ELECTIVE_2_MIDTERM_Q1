@@ -1,3 +1,8 @@
-﻿// See https://aka.ms/new-console-template for more information
+﻿var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddRazorPages();
+var app = builder.Build();
 
-Console.WriteLine("Hello, World!");
+app.UseRouting();
+app.MapRazorPages();
+
+app.Run();
