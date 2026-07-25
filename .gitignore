@@ -58,3 +58,4 @@ nunit-*.xml
 /.idea/
 /.vs
 /ConsoleApp1/.vs
+/ConsoleApp1/WebApplication1
