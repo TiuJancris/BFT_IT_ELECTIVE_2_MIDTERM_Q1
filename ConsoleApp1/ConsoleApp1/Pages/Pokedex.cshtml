@@ -1,61 +1,178 @@
 ﻿@page
 <style>
-    body { 
-        font-family: 'Courier New', Courier, monospace; 
-        background-color: #34495e; text-align: center; padding: 40px 20px; margin: 0;
+    body {
+        font-family: 'Courier New', Courier, monospace;
+        background-color: #34495e;
+        text-align: center;
+        padding: 40px 20px;
+        margin: 0;
     }
-    .pokedex-container { 
-        background: #dc0a2d; border-radius: 15px; padding: 25px; 
-        max-width: 450px; margin: 0 auto; border: 8px solid #8b0000; 
-        box-shadow: 0 15px 30px rgba(0,0,0,0.6); 
-    }
-    .screen { 
-        background: #98cb98; border: 15px solid #dedede; border-radius: 10px; 
-        padding: 20px; min-height: 220px; margin-bottom: 15px; 
-        box-shadow: inset 0 0 10px rgba(0,0,0,0.5); position: relative;
-    }
-    .controls { display: flex; gap: 10px; margin-bottom: 10px; }
-    input { 
-        flex-grow: 1; padding: 12px; border-radius: 5px; 
-        border: 2px solid #555; font-size: 16px; 
-    }
-    button { 
-        padding: 12px 20px; background: #28aafe; color: white; 
-        border: 2px solid #1a7ebc; border-radius: 5px; cursor: pointer; 
-        font-weight: bold; font-size: 16px; transition: 0.2s;
-    }
-    button:hover { background: #1a7ebc; }
 
-    /* New Button Styles */
+    .pokedex-container {
+        background: #dc0a2d;
+        border-radius: 15px;
+        padding: 25px;
+        max-width: 450px;
+        margin: 0 auto;
+        border: 8px solid #8b0000;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.6);
+    }
+
+    .screen {
+        background: #98cb98;
+        border: 15px solid #dedede;
+        border-radius: 10px;
+        padding: 20px;
+        min-height: 220px;
+        margin-bottom: 15px;
+        box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        position: relative;
+    }
+
+    .controls {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+
+    input {
+        flex-grow: 1;
+        padding: 12px;
+        border-radius: 5px;
+        border: 2px solid #555;
+        font-size: 16px;
+    }
+
+    button, select {
+        padding: 12px 20px;
+        border-radius: 5px;
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+    .btn-search {
+        background: #28aafe;
+        color: white;
+        border: 2px solid #1a7ebc;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+        .btn-search:hover {
+            background: #1a7ebc;
+        }
+
     #add-btn {
-        background: #f1c40f; color: #333; border: 2px solid #d4ac0d;
-        width: 100%; display: none; /* Hidden until a Pokemon is loaded */
+        background: #f1c40f;
+        color: #333;
+        border: 2px solid #d4ac0d;
+        width: 100%;
+        display: none;
+        cursor: pointer;
+        margin-bottom: 15px;
     }
-    #add-btn:hover { background: #d4ac0d; }
 
-    img.main-sprite { width: 150px; height: 150px; image-rendering: pixelated; }
-    h3 { text-transform: capitalize; margin: 10px 0; font-size: 24px; color: #111; }
-    p { font-size: 18px; font-weight: bold; color: #333; margin: 5px 0; }
+        #add-btn:hover {
+            background: #d4ac0d;
+        }
 
-    /* PC Storage Box Styles */
+    img.main-sprite {
+        width: 150px;
+        height: 150px;
+        image-rendering: pixelated;
+    }
+
+    h3 {
+        text-transform: capitalize;
+        margin: 10px 0;
+        font-size: 24px;
+        color: #111;
+    }
+
+    p {
+        font-size: 18px;
+        font-weight: bold;
+        color: #333;
+        margin: 5px 0;
+    }
+
+    .profile-section {
+        background: #a93226;
+        padding: 10px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        border: 2px solid #7b241c;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+        .profile-section label {
+            color: white;
+            font-weight: bold;
+        }
+
+    select {
+        padding: 8px;
+        font-family: inherit;
+    }
+
     .pc-box {
-        margin-top: 25px; background: #ecf0f1; padding: 15px; 
-        border-radius: 10px; border: 4px solid #bdc3c7; min-height: 120px;
+        background: #ecf0f1;
+        padding: 15px;
+        border-radius: 10px;
+        border: 4px solid #bdc3c7;
+        min-height: 120px;
     }
-    .pc-box h4 { margin-top: 0; color: #2c3e50; font-family: 'Segoe UI', sans-serif; }
+
+        .pc-box h4 {
+            margin-top: 0;
+            color: #2c3e50;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
     .pc-grid {
-        display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
     }
+
     .pokemon-card {
-        background: white; border-radius: 8px; padding: 5px; 
-        box-shadow: 0 3px 6px rgba(0,0,0,0.16); text-align: center; width: 80px;
+        background: white;
+        border-radius: 8px;
+        padding: 5px;
+        box-shadow: 0 3px 6px rgba(0,0,0,0.16);
+        text-align: center;
+        width: 80px;
     }
-    .pokemon-card img { width: 60px; height: 60px; image-rendering: pixelated; }
-    .pokemon-card span { display: block; font-size: 12px; text-transform: capitalize; font-weight: bold; color: #333;}
+
+        .pokemon-card img {
+            width: 60px;
+            height: 60px;
+            image-rendering: pixelated;
+        }
+
+        .pokemon-card span {
+            display: block;
+            font-size: 12px;
+            text-transform: capitalize;
+            font-weight: bold;
+            color: #333;
+        }
 </style>
 
 <div class="pokedex-container">
     <h2 style="color: white; margin-top: 0; text-align: left;">● POKéDEX</h2>
+
+    <div class="profile-section">
+        <label for="profile-selector">Trainer Profile:</label>
+        <select id="profile-selector" onchange="switchProfile()">
+            <option value="Ash">Ash Ketchum</option>
+            <option value="Misty">Misty</option>
+            <option value="Brock">Brock</option>
+        </select>
+    </div>
 
     <div class="screen" id="dex-screen">
         <img id="poke-img" class="main-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" alt="Pokemon" />
@@ -66,28 +183,37 @@
 
     <div class="controls">
         <input type="text" id="searchInput" placeholder="Name or ID (e.g. 150)" />
-        <button onclick="searchPokemon()">Search</button>
+        <button class="btn-search" onclick="searchPokemon()">Search</button>
     </div>
 
-    <!-- New Add Button -->
     <button id="add-btn" onclick="addToCollection()">Catch / Add to PC</button>
 
-    <!-- New PC Storage Box -->
     <div class="pc-box">
-        <h4>PC Storage Box 1</h4>
-        <div class="pc-grid" id="collection-list">
-            <!-- Captured Pokemon will appear here -->
-        </div>
+        <h4 id="pc-box-title">Ash's PC Box</h4>
+        <div class="pc-grid" id="collection-list"></div>
     </div>
 </div>
 
 <script>
-    // Variables to keep track of the current loaded Pokemon and your collection
     let currentPokemon = { name: 'pikachu', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png' };
-    let myCollection = [];
 
-    // Initialize the add button to show for the default Pikachu
+    let profiles = {
+        "Ash": [],
+        "Misty": [],
+        "Brock": []
+    };
+
+    // 1. ADDED: A dictionary of passwords for each trainer
+    const profilePasswords = {
+        "Ash": "pikachu",
+        "Misty": "starmie",
+        "Brock": "onix"
+    };
+
+    let currentProfile = "Ash";
+
     document.getElementById('add-btn').style.display = 'block';
+    renderCollection();
 
     async function searchPokemon() {
         const input = document.getElementById('searchInput').value.toLowerCase().trim();
@@ -99,20 +225,17 @@
 
             const data = await response.json();
 
-            // Save current Pokemon data so we can add it to the collection later
             currentPokemon = {
                 name: data.name,
                 img: data.sprites.front_default || data.sprites.front_shiny
             };
 
-            // Update UI
             document.getElementById('poke-img').src = currentPokemon.img;
             document.getElementById('poke-name').innerText = currentPokemon.name;
             const types = data.types.map(t => t.type.name).join(', ');
             document.getElementById('poke-type').innerText = "Type: " + types;
             document.getElementById('poke-weight').innerText = "Weight: " + data.weight;
 
-            // Show the Add button
             document.getElementById('add-btn').style.display = 'block';
 
         } catch (error) {
@@ -120,28 +243,50 @@
             document.getElementById('poke-img').src = "";
             document.getElementById('poke-type').innerText = "Data corrupted";
             document.getElementById('poke-weight').innerText = "";
-            document.getElementById('add-btn').style.display = 'none'; // Hide button on error
+            document.getElementById('add-btn').style.display = 'none';
+        }
+    }
+
+    // 2. UPDATED: Require a password check before switching
+    function switchProfile() {
+        const dropdown = document.getElementById('profile-selector');
+        const targetProfile = dropdown.value;
+
+        // Use the browser's built-in prompt to ask for the password
+        const enteredPassword = prompt(`Please enter the password for ${targetProfile}:\n(Hint: try pikachu, starmie, or onix)`);
+
+        // Check if the typed password matches the one in our dictionary
+        if (enteredPassword === profilePasswords[targetProfile]) {
+            alert("Access Granted!");
+            currentProfile = targetProfile;
+            renderCollection();
+        } else {
+            alert("Access Denied! Incorrect password.");
+            // Revert the dropdown menu back to the original trainer
+            dropdown.value = currentProfile;
         }
     }
 
     function addToCollection() {
-        // Prevent adding duplicates
-        if (myCollection.some(p => p.name === currentPokemon.name)) {
-            alert(`${currentPokemon.name.toUpperCase()} is already in your PC Box!`);
+        let activeCollection = profiles[currentProfile];
+
+        if (activeCollection.some(p => p.name === currentPokemon.name)) {
+            alert(`${currentPokemon.name.toUpperCase()} is already in ${currentProfile}'s PC Box!`);
             return;
         }
 
-        // Add to array and update the visual list
-        myCollection.push(currentPokemon);
+        activeCollection.push(currentPokemon);
         renderCollection();
     }
 
     function renderCollection() {
         const container = document.getElementById('collection-list');
-        container.innerHTML = ''; // Clear current list
+        container.innerHTML = '';
 
-        // Loop through array and build a mini-card for each Pokemon
-        myCollection.forEach(p => {
+        document.getElementById('pc-box-title').innerText = `${currentProfile}'s PC Box`;
+
+        let activeCollection = profiles[currentProfile];
+        activeCollection.forEach(p => {
             const div = document.createElement('div');
             div.className = 'pokemon-card';
             div.innerHTML = `
